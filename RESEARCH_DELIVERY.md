@@ -4,7 +4,7 @@
 
 ## 1. 日常协作与交付原则
 
-- 初期采用独立 ChatGPT Project 与负责人协作。负责人使用现有 `quantops --zip` 生成 Quant 完整源码包，使用 ResearchDesk 自身的 `scripts/pack_research.sh` 打包当前研究工作空间。新研究、续接或资产发生相关变化时提供最新适用的包及研究证据；不裁剪 Quant 包，不将两个仓库混合打包。
+- 初期采用独立 ChatGPT Project 与负责人协作。负责人提供 Quant 完整源码包，并使用 ResearchDesk 自身的 `scripts/pack_research.sh` 打包当前研究工作空间。新研究、续接或资产发生相关变化时提供最新适用的包及研究证据；不裁剪 Quant 包，不将两个仓库混合打包。
 - AI 主导经济思考、研究设计、参数组织、结果分析、候选研发及资料整理。需要负责人执行操作时，优先交付一段可直接复制执行的完整命令；复杂请求、多文件或较长脚本采用下载文件或 ZIP，并提供从下载、传输、执行到回传结果的完整操作命令。
 - 交付前结合最新 Quant 源码、正式契约、`environments/MACHINES.md`、`environments/ENVIRONMENTS.md` 及实际回执确认目标机器、Shell、路径、访问方式、环境、数据范围、部署及运行条件。资料未确认的事实不自行补齐；历史路径和成功回执不代表现场仍然有效。无需为每次研究重新核查无关工程或机器。
 - 具体交付说明执行位置、实际操作目的、范围及需要回传的结果。负责人不需要拼接命令、寻找文件、手工填写经济参数或从日志中提炼结论。操作方案按实际需要尽量合并，避免来回切换终端和重复传输。
@@ -16,11 +16,11 @@
 - Mac：
   - `/Users/jim/Downloads/`：下载 AI 交付的 Patch、ZIP、实验请求及临时脚本。
   - `/Users/jim/xx/research-desk/`：独立 ResearchDesk Git 仓库，保存研究治理、长期认知及专项资产。
-  - `/Users/jim/xx/quant_course/research-desk-temp/`：ResearchDesk 完整资料包、研究证据包、会话续接及其他一次性交付的本地输出位置；不进入任何 Git 仓库。
-  - `/Users/jim/xx/quant/`：现有 Quant Git 仓库；`quantops --zip` 仍输出至 `/Users/jim/xx/quant_course/upload-temp/`。
-- Ubuntu Research：从 Mac 使用 `ssh research1` 连接；`/srv/quant_remote_ops/` 用于研究临时文件上传、解压执行、取证及证据打包，不是 Research Runtime 或正式成果目录。Mac 主动通过 `scp` 将需要上传给研究 AI 的证据包回收到 `research-desk-temp/`。多个研究任务采用可区分的临时文件名或子目录，避免覆盖其他任务的结果。
+  - `/Users/jim/xx/quant_course/research-output-temp/`：ResearchDesk 完整资料包、研究证据包、会话续接及其他一次性交付的本地输出位置；不进入任何 Git 仓库。
+  - `/Users/jim/xx/quant/`：Quant Git 仓库。
+- Ubuntu Research：从 Mac 使用 `ssh research1` 连接；`/srv/quant_remote_ops/` 用于研究临时文件上传、解压执行、取证及证据打包，不是 Research Runtime 或正式成果目录。Mac 主动通过 `scp` 将需要上传给研究 AI 的证据包回收到 `research-output-temp/`。多个研究任务采用可区分的临时文件名或子目录，避免覆盖其他任务的结果。
 - 上述常用固定地址在本文件直接维护，便于日常交付；Quant 共享机器及环境事实仍由负责人维护于 `environments/MACHINES.md` 和 `environments/ENVIRONMENTS.md`。两处相关事实变化时同步修改，不另建环境事实文件。实际服务、端口、解释器、Runtime、数据及操作授权按最新事实和现场回执确定。
-- ResearchDesk 打包：在 Mac 执行 `/Users/jim/xx/research-desk/scripts/pack_research.sh`。脚本直接打包整个当前工作目录（含未提交及新增研究资产，不含根 `.git/` 历史），输出 `research-desk-MMDD-HHmm.zip` 至 `research-desk-temp/` 并显示路径。Quant 包单独使用原 `quantops --zip` 生成；需要两套最新资料时上传两个包。无需提交才能打包，不另建同步或裁剪机制。
+- ResearchDesk 打包：在 Mac 执行 `/Users/jim/xx/research-desk/scripts/pack_research.sh`。脚本直接打包整个当前工作目录（含未提交及新增研究资产，不含根 `.git/` 历史），输出 `research-desk-MMDD-HHmm.zip` 至 `research-output-temp/` 并显示路径。Quant 完整源码包由负责人单独提供；需要两套最新资料时上传两个包。无需提交才能打包，不另建同步或裁剪机制。
 
 ## 2. 实验提交
 
@@ -40,7 +40,7 @@
 ## 3. 研究证据回收
 
 - AI 根据实际任务与成果身份交付完整回收命令，优先使用现有正式任务状态、结果描述、评价结果、独立评价和 Result Query 等能力；确需其他证据时按实际授权及正式资产边界取证，不绕开正式事实来源建设第二套结果库。
-- 简单证据通过终端输出回传即可；复杂、多实验或较长证据尽可能合并回收并形成可直接上传的证据 ZIP。远程临时取证及打包使用 `/srv/quant_remote_ops/`，从 Mac 主动回收到 §1 的 `research-desk-temp/`；研究证据包不放入 Git 仓库。提供从远程取证到 Mac 接收及最终上传的完整操作，不要求负责人自己选取文件。
+- 简单证据通过终端输出回传即可；复杂、多实验或较长证据尽可能合并回收并形成可直接上传的证据 ZIP。远程临时取证及打包使用 `/srv/quant_remote_ops/`，从 Mac 主动回收到 §1 的 `research-output-temp/`；研究证据包不放入 Git 仓库。提供从远程取证到 Mac 接收及最终上传的完整操作，不要求负责人自己选取文件。
 - 根据真实经济问题取得充分且必要的证据。优先取得实际任务状态、实际生效研究条件、正式摘要及评价指标，再根据需要查询详细事实、经济期间、观察或归属等数据。不能仅凭总体收益判断实际经济行为，也不默认回收所有原始明细。
 - 区分结果不存在、不可用、未完成、评价失败、覆盖不足、不适用及真实经济零值；按正式契约理解响应。必要时进一步取证或独立评价，不能为减少 Token 丢失影响研究判断的重要证据。
 - Quant Research 是正式实验成果与评价事实的权威；回收包及专项分析是研究证据，不替代原始成果。不凭任务提交、日志片段或请求参数宣称已取得研究成果。

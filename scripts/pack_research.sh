@@ -2,7 +2,7 @@
 # Pack the current ResearchDesk workspace, including uncommitted research assets.
 set -e
 root="$(cd "$(dirname "$0")/.." && pwd)"
-outdir='/Users/jim/xx/quant_course/research-desk-temp'
+outdir='/Users/jim/xx/quant_course/research-output-temp'
 mkdir -p "$outdir"
 output="$outdir/research-desk-$(date '+%m%d-%H%M').zip"
 python3 - "$root" "$output" <<'PY'
