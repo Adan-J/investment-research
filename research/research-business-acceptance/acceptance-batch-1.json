@@ -1,0 +1,1384 @@
+{
+  "RA-01": {
+    "experiment_type": "factor",
+    "start_date": "2026-11-02",
+    "end_date": "2026-11-13",
+    "research_scope": {
+      "kind": "explicit",
+      "instrument_keys": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "universe": {
+      "method": "non_st"
+    },
+    "sampling": {
+      "kind": "daily"
+    },
+    "configurations": {
+      "r1": {
+        "factor_id": "price_return",
+        "product_id": "equity_day_market",
+        "schema_id": "equity",
+        "field": "close_hfq",
+        "window_mode": "positions",
+        "window": 1,
+        "skip": 0
+      },
+      "r5": {
+        "factor_id": "price_return",
+        "product_id": "equity_day_market",
+        "schema_id": "equity",
+        "field": "close_hfq",
+        "window_mode": "positions",
+        "window": 5,
+        "skip": 0
+      },
+      "negative": {
+        "factor_id": "factor_transform",
+        "factor": {
+          "factor_id": "price_return",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "close_hfq",
+          "window_mode": "positions",
+          "window": 1,
+          "skip": 0
+        },
+        "operation": "negate"
+      },
+      "rank": {
+        "factor_id": "cross_section_rank",
+        "factor": {
+          "factor_id": "price_return",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "close_hfq",
+          "window_mode": "positions",
+          "window": 1,
+          "skip": 0
+        },
+        "ascending": true
+      },
+      "percentile": {
+        "factor_id": "cross_section_percentile",
+        "factor": {
+          "factor_id": "price_return",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "close_hfq",
+          "window_mode": "positions",
+          "window": 1,
+          "skip": 0
+        },
+        "ascending": true
+      },
+      "self_difference": {
+        "factor_id": "factor_difference",
+        "left": {
+          "factor_id": "price_return",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "close_hfq",
+          "window_mode": "positions",
+          "window": 1,
+          "skip": 0
+        },
+        "right": {
+          "factor_id": "price_return",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "close_hfq",
+          "window_mode": "positions",
+          "window": 1,
+          "skip": 0
+        }
+      },
+      "canceling_composite": {
+        "factor_id": "weighted_composite",
+        "factors": [
+          {
+            "factor": {
+              "factor_id": "price_return",
+              "product_id": "equity_day_market",
+              "schema_id": "equity",
+              "field": "close_hfq",
+              "window_mode": "positions",
+              "window": 1,
+              "skip": 0
+            },
+            "weight": 1
+          },
+          {
+            "factor": {
+              "factor_id": "factor_transform",
+              "factor": {
+                "factor_id": "price_return",
+                "product_id": "equity_day_market",
+                "schema_id": "equity",
+                "field": "close_hfq",
+                "window_mode": "positions",
+                "window": 1,
+                "skip": 0
+              },
+              "operation": "negate"
+            },
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "forward_returns": {
+      "d1": {
+        "kind": "open_to_open",
+        "sessions": 1
+      },
+      "d5": {
+        "kind": "open_to_open",
+        "sessions": 5
+      },
+      "day": {
+        "kind": "open_to_close"
+      }
+    },
+    "benchmarks": {
+      "absolute": {
+        "kind": "absolute"
+      },
+      "eq": {
+        "kind": "universe_equal_weight"
+      }
+    },
+    "evaluations": {
+      "f": {
+        "evaluation_type": "factor",
+        "top_n": 3,
+        "group_count": 4,
+        "ranking": "ascending",
+        "hac_lags": 4,
+        "relationship_mode": "all"
+      },
+      "incremental": {
+        "evaluation_type": "factor_incremental",
+        "configuration": "r5",
+        "controls": [
+          "r1"
+        ],
+        "return_name": "d5",
+        "method": "rank"
+      }
+    },
+    "name": "RA-01 | 组合因子与收益对账",
+    "purpose": "一次性业务验收，不是投资推荐"
+  },
+  "RA-02": {
+    "experiment_type": "signal",
+    "start_date": "2026-11-02",
+    "end_date": "2026-11-13",
+    "research_scope": {
+      "kind": "explicit",
+      "instrument_keys": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "universe": {
+      "method": "non_st"
+    },
+    "sampling": {
+      "kind": "daily"
+    },
+    "configurations": {
+      "positive": {
+        "signal_id": "factor_threshold",
+        "factor": {
+          "factor_id": "price_return",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "close_hfq",
+          "window_mode": "positions",
+          "window": 1,
+          "skip": 0
+        },
+        "comparison": "gt",
+        "threshold": 0.0
+      },
+      "nonpositive": {
+        "signal_id": "factor_threshold",
+        "factor": {
+          "factor_id": "price_return",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "close_hfq",
+          "window_mode": "positions",
+          "window": 1,
+          "skip": 0
+        },
+        "comparison": "le",
+        "threshold": 0.0
+      },
+      "not_positive": {
+        "signal_id": "logical",
+        "operation": "NOT",
+        "signals": [
+          {
+            "signal_id": "factor_threshold",
+            "factor": {
+              "factor_id": "price_return",
+              "product_id": "equity_day_market",
+              "schema_id": "equity",
+              "field": "close_hfq",
+              "window_mode": "positions",
+              "window": 1,
+              "skip": 0
+            },
+            "comparison": "gt",
+            "threshold": 0.0
+          }
+        ]
+      },
+      "union": {
+        "signal_id": "logical",
+        "operation": "OR",
+        "signals": [
+          {
+            "signal_id": "factor_threshold",
+            "factor": {
+              "factor_id": "price_return",
+              "product_id": "equity_day_market",
+              "schema_id": "equity",
+              "field": "close_hfq",
+              "window_mode": "positions",
+              "window": 1,
+              "skip": 0
+            },
+            "comparison": "gt",
+            "threshold": 0.0
+          },
+          {
+            "signal_id": "factor_threshold",
+            "factor": {
+              "factor_id": "price_return",
+              "product_id": "equity_day_market",
+              "schema_id": "equity",
+              "field": "close_hfq",
+              "window_mode": "positions",
+              "window": 1,
+              "skip": 0
+            },
+            "comparison": "le",
+            "threshold": 0.0
+          }
+        ]
+      },
+      "intersection": {
+        "signal_id": "logical",
+        "operation": "AND",
+        "signals": [
+          {
+            "signal_id": "factor_threshold",
+            "factor": {
+              "factor_id": "price_return",
+              "product_id": "equity_day_market",
+              "schema_id": "equity",
+              "field": "close_hfq",
+              "window_mode": "positions",
+              "window": 1,
+              "skip": 0
+            },
+            "comparison": "gt",
+            "threshold": 0.0
+          },
+          {
+            "signal_id": "factor_threshold",
+            "factor": {
+              "factor_id": "price_return",
+              "product_id": "equity_day_market",
+              "schema_id": "equity",
+              "field": "close_hfq",
+              "window_mode": "positions",
+              "window": 1,
+              "skip": 0
+            },
+            "comparison": "le",
+            "threshold": 0.0
+          }
+        ]
+      },
+      "cross": {
+        "signal_id": "crossing",
+        "left": {
+          "factor_id": "price_return",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "close_hfq",
+          "window_mode": "positions",
+          "window": 1,
+          "skip": 0
+        },
+        "right": {
+          "factor_id": "factor_difference",
+          "left": {
+            "factor_id": "price_return",
+            "product_id": "equity_day_market",
+            "schema_id": "equity",
+            "field": "close_hfq",
+            "window_mode": "positions",
+            "window": 1,
+            "skip": 0
+          },
+          "right": {
+            "factor_id": "price_return",
+            "product_id": "equity_day_market",
+            "schema_id": "equity",
+            "field": "close_hfq",
+            "window_mode": "positions",
+            "window": 1,
+            "skip": 0
+          }
+        },
+        "direction": "up"
+      }
+    },
+    "forward_returns": {
+      "d1": {
+        "kind": "open_to_open",
+        "sessions": 1
+      },
+      "d5": {
+        "kind": "open_to_open",
+        "sessions": 5
+      },
+      "day": {
+        "kind": "open_to_close"
+      }
+    },
+    "benchmarks": {
+      "absolute": {
+        "kind": "absolute"
+      },
+      "eq": {
+        "kind": "universe_equal_weight"
+      }
+    },
+    "evaluations": {
+      "s": {
+        "evaluation_type": "signal",
+        "statistical_weights": [
+          "opportunity",
+          "observation",
+          "trading_day"
+        ],
+        "hac_lags": 1
+      }
+    },
+    "name": "RA-02 | 条件逻辑及原生事件",
+    "purpose": "一次性业务验收，不是投资推荐"
+  },
+  "RA-03": {
+    "experiment_type": "factor",
+    "start_date": "2026-11-05",
+    "end_date": "2026-11-06",
+    "research_scope": {
+      "kind": "explicit",
+      "instrument_keys": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "universe": {
+      "method": "non_st"
+    },
+    "sampling": {
+      "kind": "intraday_fixed",
+      "times": [
+        "09:35:00",
+        "11:25:00",
+        "13:05:00",
+        "14:55:00"
+      ]
+    },
+    "configurations": {
+      "ma_distance": {
+        "factor_id": "moving_average_distance",
+        "product_id": "market_intraday_1m",
+        "schema_id": "equity",
+        "field": "close",
+        "window_mode": "positions",
+        "window": 5
+      },
+      "negative": {
+        "factor_id": "factor_transform",
+        "operation": "negate",
+        "factor": {
+          "factor_id": "moving_average_distance",
+          "product_id": "market_intraday_1m",
+          "schema_id": "equity",
+          "field": "close",
+          "window_mode": "positions",
+          "window": 5
+        }
+      }
+    },
+    "forward_returns": {
+      "m10": {
+        "kind": "intraday",
+        "frequency": "1m",
+        "minutes": 10
+      },
+      "s10": {
+        "kind": "intraday",
+        "frequency": "3s",
+        "minutes": 10
+      }
+    },
+    "benchmarks": {
+      "absolute": {
+        "kind": "absolute"
+      },
+      "eq": {
+        "kind": "universe_equal_weight"
+      }
+    },
+    "evaluations": {
+      "f": {
+        "evaluation_type": "factor",
+        "group_count": 4,
+        "top_n": 3,
+        "relationship_mode": "none",
+        "hac_lags": 0
+      }
+    },
+    "name": "RA-03 | 分钟及3秒未来收益、午休和收盘边界",
+    "purpose": "一次性业务验收，不是投资推荐"
+  },
+  "RA-04": {
+    "experiment_type": "comparative",
+    "name": "RA-04 | 原成果与独立同条件评价",
+    "candidates": {
+      "original": {
+        "source": {
+          "kind": "existing_result",
+          "run_id": "exp-factor-a817fe3d868c49efb466931f1d26aeed",
+          "evaluation_id": "eval-35418f9b03e546609208eb8894f5f273"
+        }
+      },
+      "reevaluated": {
+        "source": {
+          "kind": "new_evaluation",
+          "run_id": "exp-factor-a817fe3d868c49efb466931f1d26aeed",
+          "definition": {}
+        }
+      }
+    },
+    "evaluations": {
+      "comparison": {
+        "evaluation_type": "comparison",
+        "source_evaluation_type": "factor",
+        "targets": {
+          "original": {
+            "evaluation_name": "low_rank",
+            "configuration": "turnover20",
+            "return_name": "d20"
+          },
+          "reevaluated": {
+            "evaluation_name": "low_rank",
+            "configuration": "turnover20",
+            "return_name": "d20"
+          }
+        },
+        "baseline": "original"
+      }
+    }
+  },
+  "RA-05": {
+    "experiment_type": "comparative",
+    "name": "RA-05 | Account及费用、零成交对照",
+    "candidates": {
+      "free": {
+        "source": {
+          "kind": "new_experiment",
+          "definition": {
+            "experiment_type": "account",
+            "name": "RA-05 | 资金、费用与实际零成交",
+            "start_date": "2026-11-02",
+            "end_date": "2026-11-13",
+            "research_scope": {
+              "kind": "explicit",
+              "instrument_keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "record_mode": "detailed",
+            "investment_ids": [
+              "ra_basic"
+            ],
+            "investment_parameters": {
+              "ra_basic": {
+                "strategy": {
+                  "id": "ra_basic",
+                  "definition": "example_basic"
+                },
+                "policy": {
+                  "max_holdings": 3,
+                  "max_daily_net_buy_actions": 3,
+                  "max_daily_sell_actions": 3,
+                  "target_exposure": 0.8
+                },
+                "parameters": {
+                  "selection": {
+                    "main": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ]
+                      },
+                      "universe": {
+                        "method": "non_st"
+                      },
+                      "selection": {
+                        "method": "factor_ranking",
+                        "factor": {
+                          "factor_id": "price_return",
+                          "product_id": "equity_day_market",
+                          "schema_id": "equity",
+                          "field": "close_hfq",
+                          "window_mode": "positions",
+                          "window": 1,
+                          "skip": 0
+                        },
+                        "descending": false,
+                        "top_n": 3,
+                        "complete_range": true
+                      }
+                    }
+                  },
+                  "close": {
+                    "rebalance": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ],
+                        "stop_at": "15:00:00"
+                      },
+                      "timing": {
+                        "method": "immediate"
+                      },
+                      "sizing": {
+                        "method": "close_all"
+                      },
+                      "scope": "unselected",
+                      "execution_frequencies": [],
+                      "pre_risks": [],
+                      "selection": "main"
+                    }
+                  },
+                  "open": {
+                    "rebalance": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ],
+                        "stop_at": "15:00:00"
+                      },
+                      "timing": {
+                        "method": "immediate"
+                      },
+                      "sizing": {
+                        "method": "equal_weight",
+                        "target_holdings": 3
+                      },
+                      "scope": "selected",
+                      "execution_frequencies": [],
+                      "pre_risks": [
+                        "exposure"
+                      ],
+                      "selection": "main"
+                    }
+                  },
+                  "risk": {
+                    "exposure": {
+                      "method": "fixed_limit",
+                      "target_exposure_multiplier": 1.0
+                    }
+                  }
+                }
+              }
+            },
+            "account_parameters": {
+              "capital": {
+                "capital_buffer_target_ratio": 0.05,
+                "initial_capital_reserve_cny": 0.0
+              },
+              "sleeves": {
+                "ra_basic": {
+                  "initial_allocation_ratio": 1.0,
+                  "provide_shared_cash": false,
+                  "use_public_cash": true,
+                  "allow_enhancement_settlement": false
+                }
+              },
+              "portfolio_risk": {
+                "budget_multiplier": 1.0
+              },
+              "valuation": {
+                "intraday_frequencies": []
+              }
+            },
+            "oms_parameters": {
+              "execution": {
+                "default": "normal",
+                "quantity_model": "instrument_listing",
+                "daily_observation": "daily_open",
+                "profiles": {
+                  "normal": {
+                    "combine_orders": false
+                  }
+                }
+              }
+            },
+            "broker_parameters": {
+              "broker": {
+                "initial_cash_cny": 200000,
+                "commission_rate": 0.0,
+                "min_commission_cny": 0.0,
+                "stamp_duty_rate": 0.0,
+                "transfer_fee_rate": 0.0,
+                "fill_model": {
+                  "id": "reference",
+                  "slippage_rate": 0.0
+                }
+              }
+            },
+            "evaluations": {
+              "economy": {
+                "evaluation_type": "economic"
+              },
+              "execution": {
+                "evaluation_type": "execution"
+              },
+              "investment": {
+                "evaluation_type": "investment",
+                "forward_returns": {
+                  "d1": {
+                    "kind": "open_to_open",
+                    "sessions": 1
+                  }
+                }
+              },
+              "psr": {
+                "evaluation_type": "psr"
+              }
+            }
+          }
+        }
+      },
+      "fee": {
+        "source": {
+          "kind": "new_experiment",
+          "definition": {
+            "experiment_type": "account",
+            "name": "RA-05 | 资金、费用与实际零成交",
+            "start_date": "2026-11-02",
+            "end_date": "2026-11-13",
+            "research_scope": {
+              "kind": "explicit",
+              "instrument_keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "record_mode": "detailed",
+            "investment_ids": [
+              "ra_basic"
+            ],
+            "investment_parameters": {
+              "ra_basic": {
+                "strategy": {
+                  "id": "ra_basic",
+                  "definition": "example_basic"
+                },
+                "policy": {
+                  "max_holdings": 3,
+                  "max_daily_net_buy_actions": 3,
+                  "max_daily_sell_actions": 3,
+                  "target_exposure": 0.8
+                },
+                "parameters": {
+                  "selection": {
+                    "main": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ]
+                      },
+                      "universe": {
+                        "method": "non_st"
+                      },
+                      "selection": {
+                        "method": "factor_ranking",
+                        "factor": {
+                          "factor_id": "price_return",
+                          "product_id": "equity_day_market",
+                          "schema_id": "equity",
+                          "field": "close_hfq",
+                          "window_mode": "positions",
+                          "window": 1,
+                          "skip": 0
+                        },
+                        "descending": false,
+                        "top_n": 3,
+                        "complete_range": true
+                      }
+                    }
+                  },
+                  "close": {
+                    "rebalance": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ],
+                        "stop_at": "15:00:00"
+                      },
+                      "timing": {
+                        "method": "immediate"
+                      },
+                      "sizing": {
+                        "method": "close_all"
+                      },
+                      "scope": "unselected",
+                      "execution_frequencies": [],
+                      "pre_risks": [],
+                      "selection": "main"
+                    }
+                  },
+                  "open": {
+                    "rebalance": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ],
+                        "stop_at": "15:00:00"
+                      },
+                      "timing": {
+                        "method": "immediate"
+                      },
+                      "sizing": {
+                        "method": "equal_weight",
+                        "target_holdings": 3
+                      },
+                      "scope": "selected",
+                      "execution_frequencies": [],
+                      "pre_risks": [
+                        "exposure"
+                      ],
+                      "selection": "main"
+                    }
+                  },
+                  "risk": {
+                    "exposure": {
+                      "method": "fixed_limit",
+                      "target_exposure_multiplier": 1.0
+                    }
+                  }
+                }
+              }
+            },
+            "account_parameters": {
+              "capital": {
+                "capital_buffer_target_ratio": 0.05,
+                "initial_capital_reserve_cny": 0.0
+              },
+              "sleeves": {
+                "ra_basic": {
+                  "initial_allocation_ratio": 1.0,
+                  "provide_shared_cash": false,
+                  "use_public_cash": true,
+                  "allow_enhancement_settlement": false
+                }
+              },
+              "portfolio_risk": {
+                "budget_multiplier": 1.0
+              },
+              "valuation": {
+                "intraday_frequencies": []
+              }
+            },
+            "oms_parameters": {
+              "execution": {
+                "default": "normal",
+                "quantity_model": "instrument_listing",
+                "daily_observation": "daily_open",
+                "profiles": {
+                  "normal": {
+                    "combine_orders": false
+                  }
+                }
+              }
+            },
+            "broker_parameters": {
+              "broker": {
+                "initial_cash_cny": 200000,
+                "commission_rate": 8.5e-05,
+                "min_commission_cny": 5.0,
+                "stamp_duty_rate": 0.0005,
+                "transfer_fee_rate": 1e-05,
+                "fill_model": {
+                  "id": "reference",
+                  "slippage_rate": 0.0005
+                }
+              }
+            },
+            "evaluations": {
+              "economy": {
+                "evaluation_type": "economic"
+              },
+              "execution": {
+                "evaluation_type": "execution"
+              },
+              "investment": {
+                "evaluation_type": "investment",
+                "forward_returns": {
+                  "d1": {
+                    "kind": "open_to_open",
+                    "sessions": 1
+                  }
+                }
+              },
+              "psr": {
+                "evaluation_type": "psr"
+              }
+            }
+          }
+        }
+      },
+      "no_fill": {
+        "source": {
+          "kind": "new_experiment",
+          "definition": {
+            "experiment_type": "account",
+            "name": "RA-05 | 资金、费用与实际零成交",
+            "start_date": "2026-11-02",
+            "end_date": "2026-11-13",
+            "research_scope": {
+              "kind": "explicit",
+              "instrument_keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "record_mode": "detailed",
+            "investment_ids": [
+              "ra_basic"
+            ],
+            "investment_parameters": {
+              "ra_basic": {
+                "strategy": {
+                  "id": "ra_basic",
+                  "definition": "example_basic"
+                },
+                "policy": {
+                  "max_holdings": 3,
+                  "max_daily_net_buy_actions": 3,
+                  "max_daily_sell_actions": 3,
+                  "target_exposure": 0.8
+                },
+                "parameters": {
+                  "selection": {
+                    "main": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ]
+                      },
+                      "universe": {
+                        "method": "non_st"
+                      },
+                      "selection": {
+                        "method": "factor_ranking",
+                        "factor": {
+                          "factor_id": "price_return",
+                          "product_id": "equity_day_market",
+                          "schema_id": "equity",
+                          "field": "close_hfq",
+                          "window_mode": "positions",
+                          "window": 1,
+                          "skip": 0
+                        },
+                        "descending": false,
+                        "top_n": 3,
+                        "complete_range": true
+                      }
+                    }
+                  },
+                  "close": {
+                    "rebalance": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ],
+                        "stop_at": "15:00:00"
+                      },
+                      "timing": {
+                        "method": "immediate"
+                      },
+                      "sizing": {
+                        "method": "close_all"
+                      },
+                      "scope": "unselected",
+                      "execution_frequencies": [],
+                      "pre_risks": [],
+                      "selection": "main"
+                    }
+                  },
+                  "open": {
+                    "rebalance": {
+                      "trigger": {
+                        "at": [
+                          "09:24:00"
+                        ],
+                        "stop_at": "15:00:00"
+                      },
+                      "timing": {
+                        "method": "immediate"
+                      },
+                      "sizing": {
+                        "method": "equal_weight",
+                        "target_holdings": 3
+                      },
+                      "scope": "selected",
+                      "execution_frequencies": [],
+                      "pre_risks": [
+                        "exposure"
+                      ],
+                      "selection": "main"
+                    }
+                  },
+                  "risk": {
+                    "exposure": {
+                      "method": "fixed_limit",
+                      "target_exposure_multiplier": 1.0
+                    }
+                  }
+                }
+              }
+            },
+            "account_parameters": {
+              "capital": {
+                "capital_buffer_target_ratio": 0.05,
+                "initial_capital_reserve_cny": 0.0
+              },
+              "sleeves": {
+                "ra_basic": {
+                  "initial_allocation_ratio": 1.0,
+                  "provide_shared_cash": false,
+                  "use_public_cash": true,
+                  "allow_enhancement_settlement": false
+                }
+              },
+              "portfolio_risk": {
+                "budget_multiplier": 1.0
+              },
+              "valuation": {
+                "intraday_frequencies": []
+              }
+            },
+            "oms_parameters": {
+              "execution": {
+                "default": "normal",
+                "quantity_model": "instrument_listing",
+                "daily_observation": "daily_open",
+                "profiles": {
+                  "normal": {
+                    "combine_orders": false
+                  }
+                }
+              }
+            },
+            "broker_parameters": {
+              "broker": {
+                "initial_cash_cny": 200000,
+                "commission_rate": 8.5e-05,
+                "min_commission_cny": 5.0,
+                "stamp_duty_rate": 0.0005,
+                "transfer_fee_rate": 1e-05,
+                "fill_model": {
+                  "id": "reference",
+                  "slippage_rate": 0.0005
+                },
+                "max_fill_quantity": 0
+              }
+            },
+            "evaluations": {
+              "economy": {
+                "evaluation_type": "economic"
+              },
+              "execution": {
+                "evaluation_type": "execution"
+              },
+              "investment": {
+                "evaluation_type": "investment",
+                "forward_returns": {
+                  "d1": {
+                    "kind": "open_to_open",
+                    "sessions": 1
+                  }
+                }
+              },
+              "psr": {
+                "evaluation_type": "psr"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evaluations": {
+      "compare": {
+        "evaluation_type": "comparison",
+        "source_evaluation_type": "economic",
+        "targets": {
+          "free": {
+            "evaluation_name": "economy",
+            "subject": "account"
+          },
+          "fee": {
+            "evaluation_name": "economy",
+            "subject": "account"
+          },
+          "no_fill": {
+            "evaluation_name": "economy",
+            "subject": "account"
+          }
+        },
+        "baseline": "free"
+      },
+      "paired": {
+        "evaluation_type": "paired_economic",
+        "left": {
+          "trial_id": "fee",
+          "candidate_id": "fee",
+          "target": {
+            "evaluation_name": "economy",
+            "subject": "account"
+          }
+        },
+        "right": {
+          "trial_id": "free",
+          "candidate_id": "free",
+          "target": {
+            "evaluation_name": "economy",
+            "subject": "account"
+          }
+        },
+        "start_date": "2026-11-02",
+        "end_date": "2026-11-13",
+        "hac_lags": 1,
+        "block_length": 2,
+        "bootstrap_samples": 100,
+        "seed": 42
+      }
+    }
+  },
+  "RA-06": {
+    "experiment_type": "validation",
+    "name": "RA-06 | 历史结果截断和滚动选择",
+    "candidates": {
+      "short": {
+        "source": {
+          "kind": "new_experiment",
+          "definition": {
+            "experiment_type": "factor",
+            "start_date": "2026-11-02",
+            "end_date": "2026-11-13",
+            "research_scope": {
+              "kind": "explicit",
+              "instrument_keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "universe": {
+              "method": "non_st"
+            },
+            "sampling": {
+              "kind": "daily"
+            },
+            "configurations": {
+              "candidate": {
+                "factor_id": "price_return",
+                "product_id": "equity_day_market",
+                "schema_id": "equity",
+                "field": "close_hfq",
+                "window_mode": "positions",
+                "window": 1,
+                "skip": 0
+              }
+            },
+            "forward_returns": {
+              "d5": {
+                "kind": "open_to_open",
+                "sessions": 5
+              }
+            },
+            "benchmarks": {
+              "absolute": {
+                "kind": "absolute"
+              },
+              "eq": {
+                "kind": "universe_equal_weight"
+              }
+            },
+            "evaluations": {
+              "f": {
+                "evaluation_type": "factor",
+                "top_n": 3,
+                "group_count": 4,
+                "ranking": "ascending",
+                "relationship_mode": "none"
+              }
+            },
+            "name": "RA-01 | 组合因子与收益对账",
+            "purpose": "一次性业务验收，不是投资推荐"
+          }
+        },
+        "configuration": "candidate",
+        "parameters": {
+          "window": 1
+        }
+      },
+      "long": {
+        "source": {
+          "kind": "new_experiment",
+          "definition": {
+            "experiment_type": "factor",
+            "start_date": "2026-11-02",
+            "end_date": "2026-11-13",
+            "research_scope": {
+              "kind": "explicit",
+              "instrument_keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "universe": {
+              "method": "non_st"
+            },
+            "sampling": {
+              "kind": "daily"
+            },
+            "configurations": {
+              "candidate": {
+                "factor_id": "price_return",
+                "product_id": "equity_day_market",
+                "schema_id": "equity",
+                "field": "close_hfq",
+                "window_mode": "positions",
+                "window": 5,
+                "skip": 0
+              }
+            },
+            "forward_returns": {
+              "d5": {
+                "kind": "open_to_open",
+                "sessions": 5
+              }
+            },
+            "benchmarks": {
+              "absolute": {
+                "kind": "absolute"
+              },
+              "eq": {
+                "kind": "universe_equal_weight"
+              }
+            },
+            "evaluations": {
+              "f": {
+                "evaluation_type": "factor",
+                "top_n": 3,
+                "group_count": 4,
+                "ranking": "ascending",
+                "relationship_mode": "none"
+              }
+            },
+            "name": "RA-01 | 组合因子与收益对账",
+            "purpose": "一次性业务验收，不是投资推荐"
+          }
+        },
+        "configuration": "candidate",
+        "parameters": {
+          "window": 5
+        }
+      }
+    },
+    "windows": [
+      {
+        "window_id": "w1",
+        "is_start_date": "2026-10-12",
+        "is_end_date": "2026-10-23",
+        "selection_as_of_ms": 1792738800000,
+        "oos_start_date": "2026-10-26",
+        "oos_end_date": "2026-10-30"
+      },
+      {
+        "window_id": "w2",
+        "is_start_date": "2026-10-26",
+        "is_end_date": "2026-11-06",
+        "selection_as_of_ms": 1793948400000,
+        "oos_start_date": "2026-11-09",
+        "oos_end_date": "2026-11-13"
+      }
+    ],
+    "selection": {
+      "method": "ranking",
+      "objectives": [
+        {
+          "source_evaluation_type": "factor",
+          "target": {
+            "evaluation_name": "f",
+            "return_name": "d5"
+          },
+          "metric": "ic",
+          "statistic": "mean",
+          "direction": "maximize"
+        }
+      ],
+      "tie_priority": [
+        "short",
+        "long"
+      ]
+    },
+    "evaluations": {
+      "v": {
+        "evaluation_type": "validation",
+        "objectives": [
+          {
+            "source_evaluation_type": "factor",
+            "target": {
+              "evaluation_name": "f",
+              "return_name": "d5"
+            },
+            "metric": "ic",
+            "statistic": "mean",
+            "direction": "maximize"
+          }
+        ],
+        "summarize_windows": true
+      }
+    }
+  }
+}
