@@ -1,0 +1,254 @@
+{
+  "experiment_type": "factor",
+  "start_date": "2022-01-01",
+  "end_date": "2025-11-28",
+  "research_scope": {
+    "kind": "all_equity",
+    "instrument_keys": []
+  },
+  "universe": {
+    "method": "sequential",
+    "universes": [
+      {
+        "method": "instrument_attributes",
+        "asset_classes": [
+          "equity"
+        ],
+        "markets": [
+          "CN"
+        ],
+        "exchanges": [
+          "SSE",
+          "SZSE"
+        ],
+        "min_listing_trading_days": 60
+      },
+      {
+        "method": "non_st"
+      },
+      {
+        "method": "factor_range",
+        "factor": {
+          "factor_id": "rolling_aggregate",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "turnover_amount",
+          "window_mode": "positions",
+          "operation": "mean",
+          "window": 20
+        },
+        "minimum": 20000000
+      }
+    ]
+  },
+  "sampling": {
+    "kind": "weekly",
+    "times": [],
+    "interval_seconds": null
+  },
+  "configurations": {
+    "r1": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 1,
+      "skip": 0
+    },
+    "r1_skip1": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 1,
+      "skip": 1
+    },
+    "r1_skip4": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 1,
+      "skip": 4
+    },
+    "r5_skip1": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 5,
+      "skip": 1
+    },
+    "r20_skip1": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 20,
+      "skip": 1
+    },
+    "amount20": {
+      "factor_id": "rolling_aggregate",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "turnover_amount",
+      "window_mode": "positions",
+      "operation": "mean",
+      "window": 20
+    },
+    "turnover20": {
+      "factor_id": "rolling_aggregate",
+      "product_id": "equity_day_indicator",
+      "schema_id": "equity",
+      "field": "turnover_ratio",
+      "window_mode": "positions",
+      "operation": "mean",
+      "window": 20
+    },
+    "market_cap": {
+      "factor_id": "field_value",
+      "product_id": "equity_day_indicator",
+      "schema_id": "equity",
+      "field": "market_cap",
+      "window_mode": "positions"
+    },
+    "vol20": {
+      "factor_id": "return_volatility",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "price_change_ratio",
+      "window_mode": "positions",
+      "window": 20,
+      "ddof": 0,
+      "annualization": 1
+    }
+  },
+  "forward_returns": {
+    "d5": {
+      "kind": "open_to_open",
+      "sessions": 5,
+      "frequency": null,
+      "minutes": null
+    },
+    "d20": {
+      "kind": "open_to_open",
+      "sessions": 20,
+      "frequency": null,
+      "minutes": null
+    }
+  },
+  "benchmarks": {
+    "absolute": {
+      "kind": "absolute",
+      "instrument_key": null
+    },
+    "eligible_equal_weight": {
+      "kind": "universe_equal_weight",
+      "instrument_key": null
+    }
+  },
+  "evaluations": {
+    "low_rank": {
+      "evaluation_type": "factor",
+      "group_count": 10,
+      "top_n": 20,
+      "ranking": "ascending",
+      "quantiles": [
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9
+      ],
+      "relationship_mode": "all",
+      "relationships": [],
+      "hac_lags": 4,
+      "confidence_level": 0.95
+    },
+    "r5_incremental": {
+      "configuration": "r5_skip1",
+      "controls": [
+        "r1",
+        "market_cap",
+        "turnover20",
+        "vol20"
+      ],
+      "return_name": "d5",
+      "evaluation_type": "factor_incremental",
+      "benchmark_name": "absolute",
+      "method": "rank"
+    },
+    "turnover20_d5_incremental": {
+      "configuration": "turnover20",
+      "controls": [
+        "vol20",
+        "market_cap",
+        "amount20",
+        "r1",
+        "r20_skip1"
+      ],
+      "return_name": "d5",
+      "evaluation_type": "factor_incremental",
+      "benchmark_name": "absolute",
+      "method": "rank"
+    },
+    "turnover20_d20_incremental": {
+      "configuration": "turnover20",
+      "controls": [
+        "vol20",
+        "market_cap",
+        "amount20",
+        "r1",
+        "r20_skip1"
+      ],
+      "return_name": "d20",
+      "evaluation_type": "factor_incremental",
+      "benchmark_name": "absolute",
+      "method": "rank"
+    },
+    "vol20_d5_incremental": {
+      "configuration": "vol20",
+      "controls": [
+        "turnover20",
+        "market_cap",
+        "amount20",
+        "r1",
+        "r20_skip1"
+      ],
+      "return_name": "d5",
+      "evaluation_type": "factor_incremental",
+      "benchmark_name": "absolute",
+      "method": "rank"
+    },
+    "vol20_d20_incremental": {
+      "configuration": "vol20",
+      "controls": [
+        "turnover20",
+        "market_cap",
+        "amount20",
+        "r1",
+        "r20_skip1"
+      ],
+      "return_name": "d20",
+      "evaluation_type": "factor_incremental",
+      "benchmark_name": "absolute",
+      "method": "rank"
+    }
+  },
+  "name": "RD-L01 | 低换手与低波动的历史独立检验",
+  "purpose": "与2026发现期分离的历史检验；不作为账户收益或正式策略证明",
+  "hypothesis": "低股票换手率的5/20日长端收益是否跨年度存在，控制波动、规模、成交额和近期价格变化后是否保留增量；低波动是否有独立价值。",
+  "parent_run_id": "exp-factor-a817fe3d868c49efb466931f1d26aeed",
+  "source_run_ids": [
+    "exp-factor-a817fe3d868c49efb466931f1d26aeed"
+  ],
+  "source_evaluation_ids": [
+    "eval-35418f9b03e546609208eb8894f5f273"
+  ],
+  "outcome_as_of_ms": null
+}

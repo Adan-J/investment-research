@@ -1,0 +1,180 @@
+{
+  "experiment_type": "factor",
+  "name": "RD-R01 | 近端延续与滞后反转",
+  "purpose": "ResearchDesk 冷启动：市场机制与可交易长仓候选的初步证据，非账户收益或盈利证明",
+  "hypothesis": "最近一天可能延续而第2/5个历史交易日可能反转；剔除最近一天后的5日弱势是否在可交易日开盘后有长端收益，而非仅有空端收益。",
+  "start_date": "2026-04-01",
+  "end_date": "2026-11-13",
+  "research_scope": {
+    "kind": "all_equity"
+  },
+  "universe": {
+    "method": "sequential",
+    "universes": [
+      {
+        "method": "instrument_attributes",
+        "asset_classes": [
+          "equity"
+        ],
+        "markets": [
+          "CN"
+        ],
+        "exchanges": [
+          "SSE",
+          "SZSE"
+        ],
+        "min_listing_trading_days": 60
+      },
+      {
+        "method": "non_st"
+      },
+      {
+        "method": "factor_range",
+        "factor": {
+          "factor_id": "rolling_aggregate",
+          "product_id": "equity_day_market",
+          "schema_id": "equity",
+          "field": "turnover_amount",
+          "window_mode": "positions",
+          "operation": "mean",
+          "window": 20
+        },
+        "minimum": 20000000
+      }
+    ]
+  },
+  "sampling": {
+    "kind": "daily"
+  },
+  "configurations": {
+    "r1": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 1,
+      "skip": 0
+    },
+    "r1_skip1": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 1,
+      "skip": 1
+    },
+    "r1_skip4": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 1,
+      "skip": 4
+    },
+    "r5_skip1": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 5,
+      "skip": 1
+    },
+    "r20_skip1": {
+      "factor_id": "price_return",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "close_hfq",
+      "window_mode": "positions",
+      "window": 20,
+      "skip": 1
+    },
+    "amount20": {
+      "factor_id": "rolling_aggregate",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "turnover_amount",
+      "window_mode": "positions",
+      "operation": "mean",
+      "window": 20
+    },
+    "turnover20": {
+      "factor_id": "rolling_aggregate",
+      "product_id": "equity_day_indicator",
+      "schema_id": "equity",
+      "field": "turnover_ratio",
+      "window_mode": "positions",
+      "operation": "mean",
+      "window": 20
+    },
+    "market_cap": {
+      "factor_id": "field_value",
+      "product_id": "equity_day_indicator",
+      "schema_id": "equity",
+      "field": "market_cap",
+      "window_mode": "positions"
+    },
+    "vol20": {
+      "factor_id": "return_volatility",
+      "product_id": "equity_day_market",
+      "schema_id": "equity",
+      "field": "price_change_ratio",
+      "window_mode": "positions",
+      "window": 20,
+      "ddof": 0,
+      "annualization": 1
+    }
+  },
+  "forward_returns": {
+    "d1": {
+      "kind": "open_to_open",
+      "sessions": 1
+    },
+    "d5": {
+      "kind": "open_to_open",
+      "sessions": 5
+    },
+    "d20": {
+      "kind": "open_to_open",
+      "sessions": 20
+    },
+    "same_day": {
+      "kind": "open_to_close"
+    }
+  },
+  "benchmarks": {
+    "absolute": {
+      "kind": "absolute"
+    },
+    "eligible_equal_weight": {
+      "kind": "universe_equal_weight"
+    }
+  },
+  "evaluations": {
+    "low_rank": {
+      "evaluation_type": "factor",
+      "group_count": 10,
+      "top_n": 20,
+      "ranking": "ascending",
+      "relationship_mode": "all",
+      "hac_lags": 20,
+      "confidence_level": 0.95
+    },
+    "r5_incremental": {
+      "evaluation_type": "factor_incremental",
+      "configuration": "r5_skip1",
+      "controls": [
+        "r1",
+        "market_cap",
+        "turnover20",
+        "vol20"
+      ],
+      "return_name": "d5",
+      "benchmark_name": "absolute",
+      "method": "rank"
+    }
+  }
+}
