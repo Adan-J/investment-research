@@ -4,8 +4,8 @@
 
 ## 1. 工作环境及源码消费
 
-- `/home/research/xx/investment-research/` 是 Codex 的 Git 工作区（根 AGENTS、codex-rd/、shared/）；`/home/research/xx/quant-reference/` 为 Quant `release-research` 分支只读用途的源码参考，`research-env/` 为独立分析环境，`research-temp/` 为仓库外临时资料。临时任务按实际需要使用独立位置，互不覆盖；不将认证、订阅、环境依赖、会话日志或临时产物提交 Git。按需读取负责人明确指定的 `quant-reference-zip/` 参考，不混合版本。
-- 启动研究、接续或发生实质资料变化时，取得最新共同资产及正式研究源码参考；理解实际 Git 状态和变更，不擅自覆盖本地工作，Quant 仅 Fetch/Pull 约定分支，不修改、提交、推送或切换分支。已部署 Release、Discovery、正式 API、数据范围及实际配置是独立事实，不由参考工作区推定。
+- `/srv/investment-research/` 是独立研究工作空间：`investment-research/` 为 Codex 的 Git 工作区（根 AGENTS、codex-rd/、shared/）；`quant-reference/` 为负责人同步的 Quant 完整源码快照，只读消费；`research-env/` 为独立分析环境，`research-temp/` 为仓库外临时资料。使用 `codex-rd` 普通账户，研究操作仅在授权目录和实际原生沙箱范围内进行，不使用 sudo。临时任务按实际需要使用独立位置，互不覆盖；不将认证、订阅、环境依赖、会话日志或临时产物提交 Git。
+- 启动研究、接续或发生实质资料变化时，取得最新共同资产及正式研究源码参考；理解实际 Git 状态和变更，不擅自覆盖本地工作，Quant 源码由负责人通过 Mac `scripts/sync_quant.sh` 更新，Codex 不自行 Clone、Fetch、Pull、修改或替换参考快照；按快照中的 `GIT_STATUS.txt` 理解实际来源及未提交修改。已部署 Release、Discovery、正式 API、数据范围及实际配置是独立事实，不由参考工作区推定。
 - 按实际任务消费现有正式 API、Reader 和结果能力；独立分析与候选算法在独立环境和授权内执行，不自行建设第二套正式经济内核，不安装依赖到 PROD、不修改正式配置、服务、环境或数据。需新增环境能力时集中提出实际需求，继续其他研究。实际网络、远程连接、运行模式、原生审批与可用权限以现场验证为准，不能从治理推定工具已经可用。
 
 ## 2. 自主实验和证据

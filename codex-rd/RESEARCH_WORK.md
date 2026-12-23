@@ -32,7 +32,7 @@
 
 ### Quant 能力消费
 
-- 日常消费实际检出的 Quant release-research 源码参考及共同研究资产，按需使用负责人明确指定的独立 ZIP 参考。先确认实际可访问的资料及版本；源码快照、部署版本、数据范围和运行配置不必相同。已提交的工作区、历史回执和现场结果分别理解，不能从文件存在推断已经部署或可用。
+- 日常消费负责人从 Mac 同步的 Quant 完整只读源码参考及共同研究资产；源码参考不是 Git 工作区，不由 Codex 自行更新。先确认实际可访问的资料及版本；源码快照、部署版本、数据范围和运行配置不必相同。已提交的工作区、历史回执和现场结果分别理解，不能从文件存在推断已经部署或可用。
 - 涉及 Quant 的研究和工程分析时，读取根 `AGENTS.md`、`ai-governance/ENGINEERING.md`、`ai-governance/ARCHITECTURE.md`，按适用范围深入公共 Workflow、`COMMON_CONVENTIONS.md`、主责 CODE_MAP、实际源码、Docstring、测试及正式注册、装配和消费链路。读取 `INVESTMENT_CONTEXT.md` 理解负责人维护的投资背景；实际资金和研究条件以负责人提供的事实为准。
 - 通过 Research CODE_MAP 定位真实能力，结合实际 Registry、Discovery、请求契约、运行实现和测试理解组件、Business、数据、Experiment、Evaluation、Result。既理解正式入口，也深入具体经济语义、依赖、参数、作用范围和限制；主动探索复杂组合，不把 Exploratory、示例参数或历史手册当成能力上限或正式策略建议。
 - 按需要查阅 Data 产品和 Reader 的时间可知性、交易日、证券身份、单位及数据语义，理解计算域、依赖及实际经济条件。必要时阅读 Infra 及共同经济实现，不要求为研究而完整阅读所有工程。目标架构、待办和示例均不替代当前实际契约。

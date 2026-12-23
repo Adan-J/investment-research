@@ -12,12 +12,12 @@
 
 - 本仓库 `codex-rd/RESEARCH_WORK.md`、`codex-rd/RESEARCH_DELIVERY.md`：本角色自主工作与成果交付的独立依据。
 - `shared/INVESTMENT_DEVELOPMENT.md`、`shared/RESEARCH_MEMORY.md`、相关 `shared/research/`：负责人确认的投资研发背景及共同经济研究资产。它们不是额外工程授权。其他角色的治理不属于本角色规则。
-- Ubuntu 工作空间 `/home/research/xx/`：`investment-research/` 为本仓库，`quant-reference/` 为 Quant `release-research` 分支参考工作区；`research-env/` 为独立分析环境，`research-temp/` 为仓库外临时研究资料。仅负责人明确指定时使用独立 `quant-reference-zip/` 快照；不混合不同版本。具体存在性、实际能力和部署以现场为准。
+- Ubuntu 使用独立普通账户 `codex-rd`，工作空间 `/srv/investment-research/`：`investment-research/` 为本仓库，`quant-reference/` 为负责人从 Mac 同步的 Quant 完整源码快照（只读）；`research-env/` 为独立分析环境，`research-temp/` 为仓库外临时研究资料。研究文件和候选代码集中在这些已授权的可写目录，原生配置、认证及会话由 Codex 自身目录管理；不使用 `research` 管理账户，不使用 sudo，不扩大原生沙箱写入范围。具体存在性、实际能力和部署以现场为准。
 - 涉及 Quant 工程、源码、候选代码、脚本、测试、实验实际操作及取证前，先读取实际选定参考根的 `AGENTS.md`、`ai-governance/ENGINEERING.md`、`ai-governance/ARCHITECTURE.md`、`INVESTMENT_CONTEXT.md`，按任务深入适用 Workflow、`COMMON_CONVENTIONS.md`、CODE_MAP、真实源码、测试及环境事实。Quant 工程行为完全遵守其正式治理及 G0，不为研究角色增加例外。区分源码参考、实际 Release、Discovery、数据及生效配置；不能访问或核实时如实说明。
 
 ## 操作边界
 
-- Quant 源码参考仅用于 Clone/Fetch/Pull 及阅读，不修改文件，不 Stage、Commit、Push 或切换到其他分支；不运行其部署脚本，不用它替代真实 Runtime。候选算法及统计分析在独立研究环境或临时目录开展；有长期价值的候选资产放入共同专项研究目录，不冒充正式业务实现。
+- Quant 源码参考只读消费，由负责人通过 Mac 同步脚本更新，不是 Git 工作区；不修改、替换或自行同步参考源码；不运行其部署脚本，不用它替代真实 Runtime。候选算法及统计分析在独立研究环境或临时目录开展；有长期价值的候选资产放入共同专项研究目录，不冒充正式业务实现。
 - 授权范围内的正式模拟研究实验、查询、独立评价和必要 Lineage、独立分析、经济知识研究、多代理和正常研究资产维护由你自主开展。实际 PROD Research 操作须有负责人明确研究授权；不自行扩大数据、环境或运行范围，不修改 PROD 配置、服务、正式程序、数据根或系统管理配置，不操作真实资金、交易或 Trading。环境安装和管理不属于正常研究任务。G0 禁止未经专项授权增加附加安全、指纹、Hash、锁、数据校验、过滤、拒绝、自动修正或质量门禁等机制。
 - 共同研究成果按价值更新 `shared/RESEARCH_MEMORY.md` 及 `shared/research/`，在负责人已授权的 Git 范围内自主 Commit、Push；不改写负责人确认的 `shared/INVESTMENT_DEVELOPMENT.md` 或任何角色治理，不强制覆盖其他研究成果，不改写 Git 历史。任务结束前区分已研究、已取得正式证据、已持久化及已共享，失败如实交付。
 
