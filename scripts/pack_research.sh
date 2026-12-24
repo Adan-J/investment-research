@@ -2,10 +2,9 @@
 # Pack the requested role's current investment-research workspace.
 set -e
 root="$(cd "$(dirname "$0")/.." && pwd)"
-usage='USAGE: pack_research.sh [--advisor|--chatgpt|--assist]'
+usage='USAGE: pack_research.sh [--chatgpt|--assist]'
 [[ $# -le 1 ]] || { echo "$usage" >&2; exit 2; }
 case "${1:---chatgpt}" in
-    --advisor) role=advisor ;;
     --chatgpt) role=chatgpt ;;
     --assist) role=assist ;;
     *) echo "$usage" >&2; exit 2 ;;
@@ -45,7 +44,8 @@ with ZipFile(output, 'w', compression=ZIP_DEFLATED) as archive:
     if role == 'assist':
         add(root)
     else:
-        add(root / ('advisor' if role == 'advisor' else 'chatgpt-rd'))
+        add(root / 'RESEARCH_WORK.md')
+        add(root / 'chatgpt-rd')
         add(root / 'shared')
 print(f'INVESTMENT RESEARCH ZIP ({role}): {output}')
 PY
