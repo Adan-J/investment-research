@@ -2,12 +2,14 @@
 # Pack the requested role's current investment-research workspace.
 set -e
 root="$(cd "$(dirname "$0")/.." && pwd)"
-role="${1:-chatgpt}"
-case "$role" in
-    all|advisor|chatgpt) ;;
-    *) echo 'USAGE: pack_research.sh [all|advisor|chatgpt]' >&2; exit 2 ;;
+usage='USAGE: pack_research.sh [--advisor|--chatgpt|--assist]'
+[[ $# -le 1 ]] || { echo "$usage" >&2; exit 2; }
+case "${1:---chatgpt}" in
+    --advisor) role=advisor ;;
+    --chatgpt) role=chatgpt ;;
+    --assist) role=assist ;;
+    *) echo "$usage" >&2; exit 2 ;;
 esac
-[[ $# -le 1 ]] || { echo 'USAGE: pack_research.sh [all|advisor|chatgpt]' >&2; exit 2; }
 # Before the initial publication there is no upstream. After publication,
 # use normal Git fast-forward; unresolved divergence is handled by the owner/AI.
 if git -C "$root" rev-parse --verify --quiet '@{upstream}' >/dev/null; then
@@ -40,7 +42,7 @@ with ZipFile(output, 'w', compression=ZIP_DEFLATED) as archive:
             if path.is_dir():
                 for child in sorted(path.iterdir()):
                     add(child)
-    if role == 'all':
+    if role == 'assist':
         add(root)
     else:
         add(root / ('advisor' if role == 'advisor' else 'chatgpt-rd'))

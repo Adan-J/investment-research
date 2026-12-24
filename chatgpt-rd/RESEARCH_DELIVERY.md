@@ -4,7 +4,7 @@
 
 ## 1. 日常协作与交付原则
 
-- 初期采用独立 ChatGPT Project 与负责人协作。负责人提供 Quant 完整源码包，并使用 investment-research 的 `scripts/pack_research.sh chatgpt` 打包本角色治理及共同研究资产。新研究、续接或资产发生相关变化时提供最新适用的包及研究证据；不裁剪 Quant 包，不将两个仓库混合打包。
+- 初期采用独立 ChatGPT Project 与负责人协作。负责人提供 Quant 完整源码包，并使用 investment-research 的 `scripts/pack_research.sh --chatgpt` 打包本角色治理及共同研究资产。新研究、续接或资产发生相关变化时提供最新适用的包及研究证据；不裁剪 Quant 包，不将两个仓库混合打包。
 - AI 主导经济思考、研究设计、参数组织、结果分析、候选研发及资料整理。**强制文本交付**：命令、实验请求、临时脚本及普通文本 Git Patch 必须组织为完整、可直接粘贴执行的 Shell 代码块。禁止仅因内容长、复杂、多文件或包含 JSON 而改为下载文件。仅负责人明确要求下载、实际平台无法完整内联或非文本资产需要文件传递时允许例外，须说明具体原因并提供完整操作命令。证据包、会话续接等本来需要文件传递的资产按各自主责要求交付。
 - 交付前结合最新 Quant 源码、正式契约、`environments/MACHINES.md`、`environments/ENVIRONMENTS.md` 及实际回执确认目标机器、Shell、路径、访问方式、环境、数据范围、部署及运行条件。资料未确认的事实不自行补齐；历史路径和成功回执不代表现场仍然有效。无需为每次研究重新核查无关工程或机器。
 - **强制操作输出**：简短结论后直接给出负责人需要执行、确认或转交的事项，不得将操作埋在长篇研究报告之后。每项交付明确用途、执行位置或接收对象、必要操作顺序及回传要求；无前置依赖的操作尽量合并。负责人不需要拼接命令、寻找文件、手工填写参数或整理技术反馈。无需负责人操作时不人为增加操作。
@@ -20,7 +20,7 @@
   - `/Users/jim/xx/quant/`：Quant Git 仓库。
 - Ubuntu Research：从 Mac 使用 `ssh research1` 连接；`/srv/quant_remote_ops/` 用于研究临时文件上传、解压执行、取证及证据打包，不是 Research Runtime 或正式成果目录。Mac 主动通过 `scp` 将需要上传给研究 AI 的证据包回收到 `research-output-temp/`。多个研究任务采用可区分的临时文件名或子目录，避免覆盖其他任务的结果。
 - 上述常用固定地址在本文件直接维护，便于日常交付；Quant 共享机器及环境事实仍由负责人维护于 `environments/MACHINES.md` 和 `environments/ENVIRONMENTS.md`。两处相关事实变化时同步修改，不另建环境事实文件。实际服务、端口、解释器、Runtime、数据及操作授权按最新事实和现场回执确定。
-- ChatGPT RD 打包：在 Mac 执行 `/Users/jim/xx/investment-research/scripts/pack_research.sh chatgpt`（默认角色）。已配置上游后先通过 Git 拉取最新内容；存在冲突或分叉时由 AI 基于实际内容协助整理后重新打包，不覆盖已有工作。打包本角色治理及 shared/ 的当前工作区（含未提交及新增研究资产，不含 Git 元数据），输出 `investment-research-chatgpt-MMDD-HHmm.zip` 至 `research-output-temp/`。Quant 完整源码包由负责人单独提供；需要两套最新资料时上传两个包。无需提交才能打包。
+- ChatGPT RD 打包：在 Mac 执行 `/Users/jim/xx/investment-research/scripts/pack_research.sh --chatgpt`（默认角色）。已配置上游后先通过 Git 拉取最新内容；存在冲突或分叉时由 AI 基于实际内容协助整理后重新打包，不覆盖已有工作。打包本角色治理及 shared/ 的当前工作区（含未提交及新增研究资产，不含 Git 元数据），输出 `investment-research-chatgpt-MMDD-HHmm.zip` 至 `research-output-temp/`。Quant 完整源码包由负责人单独提供；需要两套最新资料时上传两个包。无需提交才能打包。
 
 ## 2. 实验提交
 
