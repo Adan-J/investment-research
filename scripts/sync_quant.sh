@@ -1,5 +1,6 @@
 #!/bin/bash
 # Owner-operated Mac -> Ubuntu source reference sync; never deploys Quant.
+# 这个脚本会在 research prod 进行rollout的最后被调用。
 set -euo pipefail
 
 if [[ $# -gt 1 ]]; then
