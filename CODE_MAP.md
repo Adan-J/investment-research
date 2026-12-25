@@ -32,9 +32,27 @@ Quant 是正式数据、配置、Run、Evaluation、Lineage 与业务契约的�
 ## 3. 资料消费路径
 
 - ChatGPT RD：`--chatgpt` 包包含 `RESEARCH_WORK.md`、`chatgpt-rd/`、`shared/` 及共享 `research_io.py`，不包含本地图、Codex 入口、专属治理及 `SKILL.md`；Quant 包单独提供。
-- Codex RD：从现有 Git 工作区消费 `AGENTS.md`、共同治理、自身 DELIVERY、相关共享资产和 Skill；Quant 只读参考由负责人同步。实际工作区和运行路径见自身 DELIVERY，不以此地图推定机器状态。
+- Codex RD：Git 工作区使用 Non-cone Sparse Checkout，正常检出 `/AGENTS.md`、`/RESEARCH_WORK.md`、`/codex-rd/`、`/shared/`、`/.agents/skills/rd-research-io/`，不检出本地图、ChatGPT RD 专属治理及管理脚本。检出范围不是 Git 权限隔离；Quant 只读参考由负责人同步，实际执行方式见自身 DELIVERY。
 - 辅助维护：`--assist` 包提供完整仓库资料（排除 `.git`），用于全局治理分析；不等同于实时 Git 状态、Project 设置或实际运行环境。
 
-## 4. 维护边界
+## 4. 研究工作环境
 
-本地图随已授权的关键职责、入口、工具归属或打包消费关系变化更新，由负责人及获授权的治理维护者维护。研究者正常维护共同研究资产，不顺手修改本地图或角色治理。具体规则只在主责文件维护；研究专题的新增与组织见 `shared/RESEARCH_MAP.md`，不在此重复登记。无需为地图新增自动生成、同步或检查机制。
+本节记录 InvestmentResearch 特有的稳定环境事实和全局操作关系，供负责人及治理维护者使用，不是运行配置或操作授权。Quant 共用机器、解释器、业务 Runtime/Data Root 以 Quant 的 `environments/MACHINES.md`、`environments/ENVIRONMENTS.md` 及负责人当前事实为准；不另建一套 Quant 环境权威。
+
+| 环境 | 职责与实际入口 |
+|---|---|
+| Mac（`Jim-MacBook`） | 负责人管理中心；InvestmentResearch Git 位于 `~/xx/investment-research/`。研究 ZIP 与证据位于 `~/xx/quant_course/research-output-temp/`，下载交付物使用 `~/Downloads/`。直接粘贴命令须适配交互式 zsh。 |
+| Ubuntu（`research-server-1`） | Mac 经 `ssh research1` 使用 `research` 用户执行远程取证，经 `ssh research1-codex` 连接独立 `codex-rd` 工作区；实际权限及执行方式见各自 DELIVERY。 |
+| ChatGPT RD | 负责人在 Mac 代执行，按需经 `research1`、SCP 与 Ubuntu `/srv/quant_remote_ops/` 完成取证及回收；详见 [操作与交付](chatgpt-rd/RESEARCH_DELIVERY.md)。 |
+| Codex RD | Mac 客户端连接 Ubuntu 远程工作区；`/srv/investment-research/` 下的 `investment-research/` 为 Git 工作区，`quant-reference/` 为只读 Quant 源码参考，`research-env/bin/python` 为研究解释器，`research-temp/` 为仓库外临时研究目录；详见 [自主执行与交付](codex-rd/RESEARCH_DELIVERY.md)。 |
+| Research API | 两端 Research IO 均从 Ubuntu 使用 `http://127.0.0.1:8374/api`，正式服务与业务数据仍归 Quant；接口以共享工具源码和正式契约为准，运行状态以现场为准。 |
+
+- Mac 与 Ubuntu 使用同一 GitHub 仓库 `Adan-J/investment-research` 的 `main`；负责人用 `rdgptzip`、`assistzip` 生成相应资料包，Quant 参考源码通过 `scripts/sync_quant.sh` 同步，不部署 Quant。
+- 网络：Mac 到 Ubuntu 的 SSH、Ubuntu 到模型服务和 GitHub 的外部网络、Ubuntu 到本机 Research API 是不同链路；各自可用性独立判断。网络由负责人管理，不由研究者擅自调整。
+- 代理（2026-12-25 现场事实及负责人说明）：Mac 使用 Clash Verge，已见 TUN 与 Fake-IP 解析，系统 PAC 为 `http://127.0.0.1:33331/commands/pac`，本机 HTTP 代理 `127.0.0.1:7897` 已实测可用。Ubuntu 使用独立 Mihomo 系统服务，由 `research` 用户经 `research1` 管理；`mihomo.service` 以 root 运行且已启用开机启动，程序 `/usr/local/bin/mihomo`，配置目录 `/etc/mihomo/`，本地 HTTP 代理 `127.0.0.1:7897`。透明代理使用 `mihomo-tun` 与 IPv4 路由表 `2022`，`codex-rd` 无需单独代理或依赖 Mac 转发。2026-12-25 现场已验证该用户通过 TUN 访问 ChatGPT、OpenAI API 和 GitHub。若外网超时，负责人可对照显式代理与 TUN 连通性、`ip -4 rule show` 及 `ip -4 route get`；确需恢复时由负责人管理现有 `mihomo.service`（当次 `sudo systemctl restart mihomo` 后恢复）。重启影响全机代理连接，非研究者日常操作。上述配置不等于实时连通，不记录临时 Fake-IP、诊断日志、代理订阅或凭据。
+
+## 5. 维护边界
+
+- 本地图由负责人及获授权的治理维护者维护。涉及关键职责、工具归属、入口、目录、资料消费及环境关系的已授权变更时，先阅读现有地图与主责原文、源码，再随实际变更同步更新受影响的导航并清退失效条目；交付前核对实际文件、职责与消费者，不将维护遗留给其他角色。导航未变化时保持原样。
+- 环境章节只记录负责人确认的稳定事实，配置或路径变化时根据真实回执更新，涉及角色执行入口时核对主责 DELIVERY；不复制 Quant 共用环境规范、具体工具契约，不保存凭据或实时故障记录，也不把候选方案写成现状。
+- 研究者正常维护共同研究资产及 `shared/RESEARCH_MAP.md`，不顺手修改本地图或角色治理；本地图不重复登记研究专题。具体规则在主责文件维护，不新增自动生成、同步、校验或审批机制。
