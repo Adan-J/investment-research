@@ -1,0 +1,51 @@
+# ResearchDesk — 研究导航
+
+> 共同研究资产的轻量索引。按实际研究问题定位相关知识、方法、反例与正式成果引用；不是研究路线、任务表、投资推荐或结论的第二事实源。专题之间可以交叉复用，不限定未来研究范围。
+
+跨方向经济认知先见 [RESEARCH_MEMORY.md](RESEARCH_MEMORY.md)；具体证据、经济条件、推导、成立与失效边界、Run/Evaluation 引用以各专项原文及 Quant 正式成果为准。
+
+## 1. 企业价值与权益投资方法
+
+| 专项 | 可定位的问题 |
+|---|---|
+| [valuation](research/valuation/RESEARCH.md) | PE、PB、PS、股息率、隐含盈利能力、估值互补。 |
+| [capital-distribution](research/capital-distribution/RESEARCH.md) | 企业分红、回购、资本返还、股东收益及披露时点。 |
+| [smallcap](research/smallcap/RESEARCH.md) | 市值、Amihud、低 PS、经营信息、资格边界、账户及资金规模；含 RD-SMALLCAP-011 指数调整事件研究。 |
+| [defensive-equity](research/defensive-equity/RESEARCH.md) | 大市值低换手、低波动、共同风险、全收益对照、连续持有及多账户组合。 |
+
+大市值专项还包括 [正式业务经济需求](research/defensive-equity/BUSINESS_PROPOSAL.md) 与 [整手约束及建仓替代](research/defensive-equity/LOT_AFFORDABILITY.md)。经济需求不等同于已实施的正式业务或实际投资授权。
+
+## 2. 价格形成、交易行为与事件
+
+| 专项 | 可定位的问题 |
+|---|---|
+| [price-pressure](research/price-pressure/RESEARCH.md) | 价格偏离、短期反转、历史小市值对照及持仓延续。 |
+| [52-week-high](research/52-week-high/RESEARCH.md) | 一年高点接近度、突破、追涨及开盘价格风险。 |
+| [overnight-intraday](research/overnight-intraday/RESEARCH.md) | 隔夜与日内收益路径、条件预测及账户应用。 |
+| [price-asymmetry](research/price-asymmetry/RESEARCH.md) | 极端日收益、下行波动及增量预测。 |
+| [order-flow](research/order-flow/RESEARCH.md) | 订单规模、主动交易压力及混杂特征。 |
+| [trading-activity](research/trading-activity/RESEARCH.md) | 相对历史交易活跃度变化、波动与风险资格。 |
+| [abnormal-trading](research/abnormal-trading/RESEARCH.md) | 龙虎榜、重复注意力、净买入及投资资格。 |
+| [leverage](research/leverage/RESEARCH.md) | 融资拥挤、融资变化、交易活跃及共同投资域。 |
+| [stock-connect](research/stock-connect/RESEARCH.md) | 北向持仓变化、披露频率与历史可知时间。 |
+| [ownership-disclosures](research/ownership-disclosures/RESEARCH.md) | 股东户数、重要股东增减持及质押披露。 |
+| [supply-capital](research/supply-capital/RESEARCH.md) | 解禁、证券供给事件、市场广度及动态资本配置。 |
+
+指数调整与制度性交易需求的已有专项证据目前位于 [smallcap](research/smallcap/RESEARCH.md)，不因研究主题变化而虚构新目录。
+
+## 3. 组合、风险与投资执行
+
+| 专项 | 可定位的问题 |
+|---|---|
+| [correlation-diversification](research/correlation-diversification/RESEARCH.md) | 相同估值层内的相关性分散、风险与选股机会成本。 |
+| [downside-market-risk](research/downside-market-risk/RESEARCH.md) | 下行贝塔、普通波动率、风险资格与买入金额。 |
+| [capital-efficiency](research/capital-efficiency/RESEARCH.md) | 有限持仓的溢价捕获、资金规模、剩余资金及再投入。 |
+| [holding](research/holding/RESEARCH.md) | 持仓延续、相对机会、退出与独立持有资格。 |
+| [exit-liquidity](research/exit-liquidity/RESEARCH.md) | 封死跌停、实际可退出性及买入风险资格。 |
+| [execution](research/execution/RESEARCH.md) | 授权履约、成交窗口、建仓时点、卖出与资金机会成本。 |
+
+组合资本配置还可结合 `supply-capital`、`defensive-equity` 及 `smallcap` 的已有比较；按问题阅读相应专项，不默认遍历全部资产。
+
+## 4. 维护
+
+随有长期价值的专项新增、合并、迁移、清退或研究主题实质扩展更新必要索引，按共同资产既有交付方式合并维护。不为每项实验、阶段结论或 Run 更新地图；不在地图重复指标、假设结论、任务状态、正式业务注册清单或临时证据。研究者可自主发现任何新的经济问题，不因当前目录分类限定研究。

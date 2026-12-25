@@ -47,5 +47,6 @@ with ZipFile(output, 'w', compression=ZIP_DEFLATED) as archive:
         add(root / 'RESEARCH_WORK.md')
         add(root / 'chatgpt-rd')
         add(root / 'shared')
+        add(root / '.agents/skills/rd-research-io/scripts/research_io.py')
 print(f'INVESTMENT RESEARCH ZIP ({role}): {output}')
 PY
