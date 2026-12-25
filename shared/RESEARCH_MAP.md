@@ -13,7 +13,7 @@
 | [smallcap](research/smallcap/RESEARCH.md) | 市值、Amihud、低 PS、经营信息、资格边界、账户及资金规模；含 RD-SMALLCAP-011 指数调整事件研究。 |
 | [defensive-equity](research/defensive-equity/RESEARCH.md) | 大市值低换手、低波动、共同风险、全收益对照、连续持有及多账户组合。 |
 
-大市值专项还包括 [正式业务经济需求](research/defensive-equity/BUSINESS_PROPOSAL.md) 与 [整手约束及建仓替代](research/defensive-equity/LOT_AFFORDABILITY.md)。经济需求不等同于已实施的正式业务或实际投资授权。
+大市值专项还包括 [首期投资方案与扩资经济性](research/defensive-equity/MVP.md)、[正式业务经济需求](research/defensive-equity/BUSINESS_PROPOSAL.md) 与 [整手约束及建仓替代](research/defensive-equity/LOT_AFFORDABILITY.md)。
 
 ## 2. 价格形成、交易行为与事件
 

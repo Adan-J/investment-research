@@ -2,7 +2,7 @@
 
 ## 阶段结论
 
-大市值低换手方案保留为经济比较基线；暂停低波动独立账户、固定双方法配比和大市值资金规模/持仓数量寻优。低成本、较低股票敞口、历史正收益、风险互补不等于独立Alpha或实际投资推荐。与 `../capital-efficiency/RESEARCH.md`、`../supply-capital/RESEARCH.md`、`../capital-distribution/RESEARCH.md` 互参。暂不处理财务、行业及权益数据问题，不恢复实盘候选。
+沪深主板市值排序持仓现有正式 Strategy 已完成跨期经济衔接。20 万元、目标 20 只、分钟执行作为首期 PAPER 推荐，收益解释以低换手权益敞口为主，真实履约和实盘决定留待负责人。成交价格、持仓风险及存量扩资的正式证据见 [首期投资方案与扩资经济性](MVP.md)。低波动独立账户、固定双方法配比仍作经济对照。与 `../capital-efficiency/RESEARCH.md`、`../supply-capital/RESEARCH.md`、`../capital-distribution/RESEARCH.md` 互参。
 
 ## RD-DEFENSIVE-001/002：从代理到正式账户的反证
 
