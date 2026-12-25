@@ -51,6 +51,8 @@ Quant 是正式数据、配置、Run、Evaluation、Lineage 与业务契约的�
 - 网络：Mac 到 Ubuntu 的 SSH、Ubuntu 到模型服务和 GitHub 的外部网络、Ubuntu 到本机 Research API 是不同链路；各自可用性独立判断。网络由负责人管理，不由研究者擅自调整。
 - 代理（2026-12-25 现场事实及负责人说明）：Mac 使用 Clash Verge，已见 TUN 与 Fake-IP 解析，系统 PAC 为 `http://127.0.0.1:33331/commands/pac`，本机 HTTP 代理 `127.0.0.1:7897` 已实测可用。Ubuntu 使用独立 Mihomo 系统服务，由 `research` 用户经 `research1` 管理；`mihomo.service` 以 root 运行且已启用开机启动，程序 `/usr/local/bin/mihomo`，配置目录 `/etc/mihomo/`，本地 HTTP 代理 `127.0.0.1:7897`。透明代理使用 `mihomo-tun` 与 IPv4 路由表 `2022`，`codex-rd` 无需单独代理或依赖 Mac 转发。2026-12-25 现场已验证该用户通过 TUN 访问 ChatGPT、OpenAI API 和 GitHub。若外网超时，负责人可对照显式代理与 TUN 连通性、`ip -4 rule show` 及 `ip -4 route get`；确需恢复时由负责人管理现有 `mihomo.service`（当次 `sudo systemctl restart mihomo` 后恢复）。重启影响全机代理连接，非研究者日常操作。上述配置不等于实时连通，不记录临时 Fake-IP、诊断日志、代理订阅或凭据。
 
+- Codex 原生资源配置（2026-12-25 已验证）：Ubuntu `codex-rd` 的程序为 `~/.local/bin/codex`（当时实测 CLI 0.180.0），用户级配置为 `~/.codex/config.toml`。`model_post_turn_compact_threshold_percent = 35`，`model_auto_compact_token_limit` 保持默认；已观察到研究结束边界自动压缩及压缩后正常接续研究。35 为当前使用配置，并非研究规模上限或已证明的最优阈值；实际触发以原生上下文计数为准。配置由负责人维护，不在仓库复制配置或要求研究者手动压缩。原生会话日志位于 `~/.codex/sessions/`，按需用于资源专项取证，不进入 Git。
+
 ## 5. 维护边界
 
 - 本地图由负责人及获授权的治理维护者维护。涉及关键职责、工具归属、入口、目录、资料消费及环境关系的已授权变更时，先阅读现有地图与主责原文、源码，再随实际变更同步更新受影响的导航并清退失效条目；交付前核对实际文件、职责与消费者，不将维护遗留给其他角色。导航未变化时保持原样。
