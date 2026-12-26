@@ -1,5 +1,5 @@
 #!/bin/bash
-# Owner-operated Mac -> Ubuntu source reference sync; never deploys Quant.
+# Owner-operated Mac -> Ubuntu Codex RD workspace sync; never deploys Quant.
 # 这个脚本会在 research prod 进行rollout的最后被调用。
 set -euo pipefail
 
@@ -35,3 +35,7 @@ echo "QUANT SOURCE REFERENCE UPDATED: $dest"
 cat "$dest/GIT_STATUS.txt"
 rm -rf -- "$stage"
 REMOTE
+
+# Refresh the research repository using its own Git account and worktree.
+ssh research1-codex 'cd /srv/investment-research/investment-research && git pull --ff-only && git log -1 --oneline'
+echo "CODEX RD WORKSPACE UPDATED"
