@@ -26,7 +26,7 @@
 | [shared/RESEARCH_MEMORY.md](shared/RESEARCH_MEMORY.md) | 跨方向长期经济认知。 |
 | [shared/research/](shared/research/) | 专项长期知识、候选方法、必要正式成果引用及有价值的经济需求；由研究者按 RESEARCH_WORK 维护。 |
 | [scripts/pack_research.sh](scripts/pack_research.sh) | 负责人生成角色资料包的实际实现。 |
-| [scripts/sync_quant.sh](scripts/sync_quant.sh) | 负责人准备 Codex RD 工作区：同步 Quant 只读源码参考并更新 InvestmentResearch Git 工作区；不部署 Quant。 |
+| [scripts/sync_quant.sh](scripts/sync_quant.sh) | 负责人准备 Codex RD 工作区：同步 Quant 只读源码参考、提交并推送 Mac 的 InvestmentResearch 全部 Git 变更，再更新 Ubuntu Git 工作区；不部署 Quant。 |
 
 Quant 是正式数据、配置、Run、Evaluation、Lineage 与业务契约的权威；临时证据、日志、派生统计和续接材料按各角色治理保存在仓库外。
 
@@ -48,7 +48,7 @@ Quant 是正式数据、配置、Run、Evaluation、Lineage 与业务契约的�
 | Codex RD | Mac 客户端连接 Ubuntu 远程工作区；`/srv/investment-research/` 下的 `investment-research/` 为 Git 工作区，`quant-reference/` 为只读 Quant 源码参考，`research-env/bin/python` 为研究解释器，`research-temp/` 为仓库外临时研究目录；详见 [自主执行与交付](codex-rd/RESEARCH_DELIVERY.md)。 |
 | Research API | 两端 Research IO 均从 Ubuntu 使用 `http://127.0.0.1:8374/api`，正式服务与业务数据仍归 Quant；接口以共享工具源码和正式契约为准，运行状态以现场为准。 |
 
-- Mac 与 Ubuntu 使用同一 GitHub 仓库 `Adan-J/investment-research` 的 `main`；负责人用 `rdgptzip`、`assistzip` 生成相应资料包，负责人通过 `scripts/sync_quant.sh` 同步 Codex RD 的 Quant 参考源码及 InvestmentResearch Git 工作区；既有 Research PROD rollout 末尾也调用该入口，脚本本身不部署 Quant。
+- Mac 与 Ubuntu 使用同一 GitHub 仓库 `Adan-J/investment-research` 的 `main`；负责人用 `rdgptzip`、`assistzip` 生成相应资料包，负责人通过 `scripts/sync_quant.sh` 同步 Codex RD 的 Quant 参考源码，提交并推送 Mac 的 InvestmentResearch 全部 Git 变更（无新变更时仍推送已有提交），推送成功后由 Ubuntu 快进更新 Git 工作区；既有 Research PROD rollout 末尾也调用该入口，因此同样执行上述 Git 操作，脚本本身不部署 Quant。
 - 网络：Mac 到 Ubuntu 的 SSH、Ubuntu 到模型服务和 GitHub 的外部网络、Ubuntu 到本机 Research API 是不同链路；各自可用性独立判断。网络由负责人管理，不由研究者擅自调整。
 - 代理（2026-12-25 现场事实及负责人说明）：Mac 使用 Clash Verge，已见 TUN 与 Fake-IP 解析，系统 PAC 为 `http://127.0.0.1:33331/commands/pac`，本机 HTTP 代理 `127.0.0.1:7897` 已实测可用。Ubuntu 使用独立 Mihomo 系统服务，由 `research` 用户经 `research1` 管理；`mihomo.service` 以 root 运行且已启用开机启动，程序 `/usr/local/bin/mihomo`，配置目录 `/etc/mihomo/`，本地 HTTP 代理 `127.0.0.1:7897`。透明代理使用 `mihomo-tun` 与 IPv4 路由表 `2022`，`codex-rd` 无需单独代理或依赖 Mac 转发。2026-12-25 现场已验证该用户通过 TUN 访问 ChatGPT、OpenAI API 和 GitHub。若外网超时，负责人可对照显式代理与 TUN 连通性、`ip -4 rule show` 及 `ip -4 route get`；确需恢复时由负责人管理现有 `mihomo.service`（当次 `sudo systemctl restart mihomo` 后恢复）。重启影响全机代理连接，非研究者日常操作。上述配置不等于实时连通，不记录临时 Fake-IP、诊断日志、代理订阅或凭据。
 

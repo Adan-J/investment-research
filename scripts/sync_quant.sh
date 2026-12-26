@@ -36,6 +36,14 @@ cat "$dest/GIT_STATUS.txt"
 rm -rf -- "$stage"
 REMOTE
 
+# Publish the owner's local research changes before refreshing the remote worktree.
+research_repo="$(cd "$(dirname "$0")/.." && pwd)"
+git -C "$research_repo" add -A
+if ! git -C "$research_repo" diff --cached --quiet; then
+    git -C "$research_repo" commit -m "同步 InvestmentResearch 工作区"
+fi
+git -C "$research_repo" push origin main
+
 # Refresh the research repository using its own Git account and worktree.
 ssh research1-codex 'cd /srv/investment-research/investment-research && git pull --ff-only && git log -1 --oneline'
 echo "CODEX RD WORKSPACE UPDATED"
