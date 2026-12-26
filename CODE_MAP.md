@@ -6,14 +6,15 @@
 
 | 位置 | 主责与消费者 |
 |---|---|
-| [RESEARCH_WORK.md](RESEARCH_WORK.md) | 唯一共同经济研发治理；各研究者独立承担完整研究职责。 |
+| [RESEARCH_WORK.md](RESEARCH_WORK.md) | 共同经济研发治理；经济判断、持续研发、投资主体与长期经济知识，各研究者独立承担完整研究职责。 |
+| [RESEARCH_EXECUTION.md](RESEARCH_EXECUTION.md) | 共同研究技术执行治理；Quant 消费与授权、实际研究执行、证据消费和资源效率，服务于经济研发。 |
 | [AGENTS.md](AGENTS.md) | Codex RD 角色入口及实际资料消费导航。 |
 | [chatgpt-rd/RESEARCH_DESK_INSTRUCTIONS.md](chatgpt-rd/RESEARCH_DESK_INSTRUCTIONS.md) | ChatGPT RD 的 Project Instructions 维护原文；由负责人手动同步到 Project。 |
 | [chatgpt-rd/RESEARCH_DELIVERY.md](chatgpt-rd/RESEARCH_DELIVERY.md) | ChatGPT RD 的现场操作交付、证据回传、资产 Patch 与本 Project 分叉方式。 |
 | [chatgpt-rd/RESEARCH_RESUME.md](chatgpt-rd/RESEARCH_RESUME.md) | ChatGPT RD 本 Project 跨对话续接。 |
-| [codex-rd/RESEARCH_DELIVERY.md](codex-rd/RESEARCH_DELIVERY.md) | Codex RD 自主直接执行、资源消费、工作区及 Git 交付。 |
+| [codex-rd/RESEARCH_DELIVERY.md](codex-rd/RESEARCH_DELIVERY.md) | Codex RD 长程无人值守、原生执行与上下文接续、工作区及 Git 交付。 |
 
-两端独立研究，不以另一端作为执行或接续依赖；共同治理不承载某一端的专属执行方式。跨角色安排由负责人决定。
+两份共同治理各有唯一主责，不构成工作阶段。两端独立研究，不以另一端作为执行或接续依赖；共同治理不承载某一端的专属执行方式。跨角色安排由负责人决定。
 
 ## 2. 工具与资产
 
@@ -23,7 +24,7 @@
 | [.agents/skills/rd-research-io/scripts/research_io.py](.agents/skills/rd-research-io/scripts/research_io.py) | Research IO 唯一维护源码，两端均可复用；各自的使用方式见各自 DELIVERY，具体工具行为以源码为准。物理位置不改变共享归属。 |
 | [shared/RESEARCH_MAP.md](shared/RESEARCH_MAP.md) | 共同研究导航；定位长期认知、专项研究和可复用方法。 |
 | [shared/RESEARCH_MEMORY.md](shared/RESEARCH_MEMORY.md) | 跨方向长期经济认知。 |
-| [shared/research/](shared/research/) | 专项长期知识、候选方法、必要正式成果引用及有价值的经济需求；由研究者按共同治理维护。 |
+| [shared/research/](shared/research/) | 专项长期知识、候选方法、必要正式成果引用及有价值的经济需求；由研究者按 RESEARCH_WORK 维护。 |
 | [scripts/pack_research.sh](scripts/pack_research.sh) | 负责人生成角色资料包的实际实现。 |
 | [scripts/sync_quant.sh](scripts/sync_quant.sh) | 负责人同步 Quant 只读源码参考；不部署 Quant。 |
 
@@ -31,8 +32,8 @@ Quant 是正式数据、配置、Run、Evaluation、Lineage 与业务契约的�
 
 ## 3. 资料消费路径
 
-- ChatGPT RD：`--chatgpt` 包包含 `RESEARCH_WORK.md`、`chatgpt-rd/`、`shared/` 及共享 `research_io.py`，不包含本地图、Codex 入口、专属治理及 `SKILL.md`；Quant 包单独提供。
-- Codex RD：Git 工作区使用 Non-cone Sparse Checkout，正常检出 `/AGENTS.md`、`/RESEARCH_WORK.md`、`/codex-rd/`、`/shared/`、`/.agents/skills/rd-research-io/`，不检出本地图、ChatGPT RD 专属治理及管理脚本。检出范围不是 Git 权限隔离；Quant 只读参考由负责人同步，实际执行方式见自身 DELIVERY。
+- ChatGPT RD：`--chatgpt` 包包含 `RESEARCH_WORK.md`、`RESEARCH_EXECUTION.md`、`chatgpt-rd/`、`shared/` 及共享 `research_io.py`，不包含本地图、Codex 入口、专属治理及 `SKILL.md`；Quant 包单独提供。
+- Codex RD：Git 工作区使用 Non-cone Sparse Checkout，正常检出 `/AGENTS.md`、`/RESEARCH_WORK.md`、`/RESEARCH_EXECUTION.md`、`/codex-rd/`、`/shared/`、`/.agents/skills/rd-research-io/`，不检出本地图、ChatGPT RD 专属治理及管理脚本。检出范围不是 Git 权限隔离；Quant 只读参考由负责人同步，实际执行方式见自身 DELIVERY。
 - 辅助维护：`--assist` 包提供完整仓库资料（排除 `.git`），用于全局治理分析；不等同于实时 Git 状态、Project 设置或实际运行环境。
 
 ## 4. 研究工作环境

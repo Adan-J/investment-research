@@ -2,7 +2,7 @@
 
 > 共同研究资产的轻量索引。按实际研究问题定位相关知识、方法、反例与正式成果引用；不是研究路线、任务表、投资推荐或结论的第二事实源。专题之间可以交叉复用，不限定未来研究范围。
 
-跨方向经济认知先见 [RESEARCH_MEMORY.md](RESEARCH_MEMORY.md)；具体证据、经济条件、推导、成立与失效边界、Run/Evaluation 引用以各专项原文及 Quant 正式成果为准。
+跨方向经济认知先见 [RESEARCH_MEMORY.md](RESEARCH_MEMORY.md)；专项保存主要经济结论、方向及必要方法；具体正式配置、指标和明细按实际经济问题通过 Quant Result/Evaluation 取得。
 
 ## 1. 企业价值与权益投资方法
 
@@ -31,7 +31,7 @@
 | [block-trades](research/block-trades/RESEARCH.md) | 集中转手、折价参照、供给风险及披露后可投资性。 |
 | [ownership-disclosures](research/ownership-disclosures/RESEARCH.md) | 股东户数、重要股东增减持及质押披露。 |
 | [supply-capital](research/supply-capital/RESEARCH.md) | 解禁、证券供给事件、市场广度及动态资本配置。 |
-| [index-rebalance](research/index-rebalance/RESEARCH.md) | 上证 50 调入、公告与生效窗口、整手和分钟容量、现金及资本机会成本。早期四指数事件见 [小市值专项中的事件研究](research/smallcap/RESEARCH.md#指数调整与制度性交易需求)。 |
+| [index-rebalance](research/index-rebalance/RESEARCH.md) | 指数调整、净资金需求、收益兑现时点及事件资本机会成本。早期四指数事件见 [小市值专项中的事件研究](research/smallcap/RESEARCH.md#指数调整与制度性交易需求)。 |
 | [industry-rotation](research/industry-rotation/RESEARCH.md) | 行业价格延续、同行价格传导，以及主板代表篮子的整手与费用。 |
 
 ## 3. 组合、风险与投资执行
@@ -46,7 +46,3 @@
 | [execution](research/execution/RESEARCH.md) | 授权履约、成交窗口、建仓时点、卖出与资金机会成本。 |
 
 组合资本配置还可结合 `supply-capital`、`defensive-equity` 及 `smallcap` 的已有比较；按问题阅读相应专项，不默认遍历全部资产。
-
-## 4. 维护
-
-随有长期价值的专项新增、合并、迁移、清退或研究主题实质扩展更新必要索引，按共同资产既有交付方式合并维护。不为每项实验、阶段结论或 Run 更新地图；不在地图重复指标、假设结论、任务状态、正式业务注册清单或临时证据。研究者可自主发现任何新的经济问题，不因当前目录分类限定研究。
