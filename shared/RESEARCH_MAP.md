@@ -10,10 +10,10 @@
 |---|---|
 | [valuation](research/valuation/RESEARCH.md) | PE、PB、PS、股息率、隐含盈利能力、估值互补。 |
 | [capital-distribution](research/capital-distribution/RESEARCH.md) | 企业分红、回购、资本返还、股东收益及披露时点。 |
-| [smallcap](research/smallcap/RESEARCH.md) | 市值、Amihud、低 PS、经营信息、资格边界、账户及资金规模；含 RD-SMALLCAP-011 指数调整事件研究。 |
-| [defensive-equity](research/defensive-equity/RESEARCH.md) | 大市值低换手、低波动、共同风险、全收益对照、连续持有及多账户组合。 |
+| [smallcap](research/smallcap/RESEARCH.md) | 市值、Amihud、低 PS、经营信息、资格边界、账户及资金规模；含指数调整事件研究。 |
+| [defensive-equity](research/defensive-equity/RESEARCH.md) | 大市值低换手、风格机会成本、持有退出、整手与存量路径、共同风险及资本再配置。 |
 
-大市值专项还包括 [首期投资方案与扩资经济性](research/defensive-equity/MVP.md)、[正式业务经济需求](research/defensive-equity/BUSINESS_PROPOSAL.md) 与 [整手约束及建仓替代](research/defensive-equity/LOT_AFFORDABILITY.md)。
+大市值专项还包括 [首期候选方案与扩资经济性](research/defensive-equity/MVP.md) 与 [整手约束及建仓替代](research/defensive-equity/LOT_AFFORDABILITY.md)。
 
 ## 2. 价格形成、交易行为与事件
 
@@ -28,10 +28,11 @@
 | [abnormal-trading](research/abnormal-trading/RESEARCH.md) | 龙虎榜、重复注意力、净买入及投资资格。 |
 | [leverage](research/leverage/RESEARCH.md) | 融资拥挤、融资变化、交易活跃及共同投资域。 |
 | [stock-connect](research/stock-connect/RESEARCH.md) | 北向持仓变化、披露频率与历史可知时间。 |
+| [block-trades](research/block-trades/RESEARCH.md) | 集中转手、折价参照、供给风险及披露后可投资性。 |
 | [ownership-disclosures](research/ownership-disclosures/RESEARCH.md) | 股东户数、重要股东增减持及质押披露。 |
 | [supply-capital](research/supply-capital/RESEARCH.md) | 解禁、证券供给事件、市场广度及动态资本配置。 |
 
-指数调整与制度性交易需求的已有专项证据目前位于 [smallcap](research/smallcap/RESEARCH.md)，不因研究主题变化而虚构新目录。
+指数调整与制度性交易需求见 [小市值专项中的事件研究](research/smallcap/RESEARCH.md#指数调整与制度性交易需求)。
 
 ## 3. 组合、风险与投资执行
 
