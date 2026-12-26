@@ -22,7 +22,7 @@
 |---|---|
 | [price-pressure](research/price-pressure/RESEARCH.md) | 价格偏离、短期反转、历史小市值对照及持仓延续。 |
 | [52-week-high](research/52-week-high/RESEARCH.md) | 一年高点、突破、价格路径、强势域相对定价及开盘价格风险。 |
-| [overnight-intraday](research/overnight-intraday/RESEARCH.md) | 隔夜与日内收益路径、条件预测及账户应用。 |
+| [overnight-intraday](research/overnight-intraday/RESEARCH.md) | 隔夜与日内收益路径，以及宽基 ETF 低开后承接、事件持有和分批建仓。 |
 | [price-asymmetry](research/price-asymmetry/RESEARCH.md) | 极端日收益、下行波动及增量预测。 |
 | [order-flow](research/order-flow/RESEARCH.md) | 订单规模、主动交易压力及混杂特征。 |
 | [trading-activity](research/trading-activity/RESEARCH.md) | 相对历史交易活跃度变化、波动与风险资格。 |
