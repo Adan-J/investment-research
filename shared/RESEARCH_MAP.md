@@ -10,6 +10,7 @@
 |---|---|
 | [valuation](research/valuation/RESEARCH.md) | PE、PB、PS、股息率、隐含盈利能力、估值互补、盈利披露与事前预期。 |
 | [capital-distribution](research/capital-distribution/RESEARCH.md) | 企业分红、回购、资本返还、股东收益及披露时点。 |
+| [ipo-subscription](research/ipo-subscription/RESEARCH.md) | 新股发行价差、持仓申购权、离散获配、资金交收与增强价值。 |
 | [smallcap](research/smallcap/RESEARCH.md) | 市值、Amihud、低 PS、经营信息、资格边界、账户及资金规模；含指数调整事件研究。 |
 | [defensive-equity](research/defensive-equity/RESEARCH.md) | 大市值低换手、风格机会成本、持有退出、整手与存量路径、共同风险及资本再配置。 |
 
@@ -20,7 +21,7 @@
 | 专项 | 可定位的问题 |
 |---|---|
 | [price-pressure](research/price-pressure/RESEARCH.md) | 价格偏离、短期反转、历史小市值对照及持仓延续。 |
-| [52-week-high](research/52-week-high/RESEARCH.md) | 一年高点接近度、突破、追涨及开盘价格风险。 |
+| [52-week-high](research/52-week-high/RESEARCH.md) | 一年高点、突破、价格路径、强势域相对定价及开盘价格风险。 |
 | [overnight-intraday](research/overnight-intraday/RESEARCH.md) | 隔夜与日内收益路径、条件预测及账户应用。 |
 | [price-asymmetry](research/price-asymmetry/RESEARCH.md) | 极端日收益、下行波动及增量预测。 |
 | [order-flow](research/order-flow/RESEARCH.md) | 订单规模、主动交易压力及混杂特征。 |
@@ -32,7 +33,7 @@
 | [ownership-disclosures](research/ownership-disclosures/RESEARCH.md) | 股东户数、重要股东增减持及质押披露。 |
 | [supply-capital](research/supply-capital/RESEARCH.md) | 解禁、证券供给事件、市场广度、跨资产静态配置与动态择时。 |
 | [index-rebalance](research/index-rebalance/RESEARCH.md) | 指数调整、净资金需求、收益兑现时点及事件资本机会成本。早期四指数事件见 [小市值专项中的事件研究](research/smallcap/RESEARCH.md#指数调整与制度性交易需求)。 |
-| [etf-basis](research/etf-basis/RESEARCH.md) | 同指数 ETF 价差、共同溢价与敞口替换。 |
+| [etf-basis](research/etf-basis/RESEARCH.md) | 同指数 ETF 价差、敞口替换与债券 ETF 流动性补偿。 |
 | [industry-rotation](research/industry-rotation/RESEARCH.md) | 行业价格延续、同行价格传导，以及主板代表篮子的整手与费用。 |
 
 ## 3. 组合、风险与投资执行
