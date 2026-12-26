@@ -31,8 +31,8 @@
 | [block-trades](research/block-trades/RESEARCH.md) | 集中转手、折价参照、供给风险及披露后可投资性。 |
 | [ownership-disclosures](research/ownership-disclosures/RESEARCH.md) | 股东户数、重要股东增减持及质押披露。 |
 | [supply-capital](research/supply-capital/RESEARCH.md) | 解禁、证券供给事件、市场广度及动态资本配置。 |
-
-指数调整与制度性交易需求见 [小市值专项中的事件研究](research/smallcap/RESEARCH.md#指数调整与制度性交易需求)。
+| [index-rebalance](research/index-rebalance/RESEARCH.md) | 上证 50 调入、公告与生效窗口、整手和分钟容量、现金及资本机会成本。早期四指数事件见 [小市值专项中的事件研究](research/smallcap/RESEARCH.md#指数调整与制度性交易需求)。 |
+| [industry-rotation](research/industry-rotation/RESEARCH.md) | 行业价格延续、同行价格传导，以及主板代表篮子的整手与费用。 |
 
 ## 3. 组合、风险与投资执行
 
